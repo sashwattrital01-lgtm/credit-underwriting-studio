@@ -18,6 +18,18 @@ flowchart LR
     API --> UI[Interactive dashboard: PD multiplier & LGD shock sliders]
 ```
 
+## UI / Dashboard Preview
+
+![Credit Underwriting & PD/LGD Risk Studio Dashboard](docs/assets/dashboard-preview.svg)
+
+The interactive dashboard (`web/index.html`) connects to the FastAPI service at `http://localhost:8000` and provides:
+
+- **KPI cards** with tabular-nums monospace formatting for all currency/percentage figures
+- **PD multiplier & LGD shock sliders** with live macro stress-test recomputation
+- **Top risk applications table** with credit-grade badges (A–E)
+- **CSV and PDF export** tied to the active run ID
+- **Dark/light mode support** with high-contrast institutional styling
+
 ## Financial Math Policy
 All currency values use exact `Decimal` and integer minor units (cents) end-to-end. ECL = PD × LGD × EAD computed in exact integer cents. No unrounded floating-point arithmetic is used for balances, losses, or expected credit calculations.
 
