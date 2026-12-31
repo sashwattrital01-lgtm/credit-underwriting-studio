@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "credit-underwriting-studio"
+version = "0.1.0"
+description = "Explainable credit underwriting with PD/LGD/ECL and macro stress testing"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "pandas",
+    "scikit-learn",
+    "joblib",
+    "pyarrow",
+    "reportlab",
+]
+
+[project.optional-dependencies]
+ml = ["lightgbm"]
+dev = ["pytest", "pytest-cov"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
